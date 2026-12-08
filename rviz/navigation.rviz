@@ -77,6 +77,11 @@ Visualization Manager:
     - Class: rviz_default_plugins/TF
       Name: TF
       Enabled: false
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Meas Points / Arm Reach
+      Enabled: true
+      Topic:
+        Value: /ns1/meas_markers
   Tools:
     - Class: rviz_default_plugins/Interact
     - Class: rviz_default_plugins/MoveCamera

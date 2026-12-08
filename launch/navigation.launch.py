@@ -7,6 +7,7 @@ from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
+from icir_navigation.lifecycle import LIFECYCLE_MANAGER
 from icir_navigation.occupancy_map import cache_dir
 
 PKG = 'icir_navigation'
@@ -74,7 +75,7 @@ def _setup(context, *args, **kwargs):
 
     nodes.append(
         Node(package='nav2_lifecycle_manager', executable='lifecycle_manager',
-             name='lifecycle_manager_navigation', namespace=ns, output='screen',
+             name=LIFECYCLE_MANAGER, namespace=ns, output='screen',
              parameters=[{'use_sim_time': True,
                           'autostart': autostart,
                           'bond_timeout': 10.0,

@@ -11,17 +11,17 @@ amcl:
     min_particles: 500
     max_particles: 2000
     laser_model_type: likelihood_field
-    laser_max_range: 15.0
+    laser_max_range: 20.0
     laser_min_range: 0.05
     max_beams: 90
     update_min_d: 0.05
     update_min_a: 0.05
     transform_tolerance: 1.0
-    alpha1: 0.05
-    alpha2: 0.05
-    alpha3: 0.05
-    alpha4: 0.05
-    alpha5: 0.05
+    alpha1: 0.1
+    alpha2: 0.1
+    alpha3: 0.1
+    alpha4: 0.1
+    alpha5: 0.1
     set_initial_pose: true
     initial_pose:
       x: 0.0
@@ -107,8 +107,8 @@ controller_server:
       movement_time_allowance: 20.0
     goal_checker:
       plugin: nav2_controller::SimpleGoalChecker
-      xy_goal_tolerance: 0.25
-      yaw_goal_tolerance: 0.25
+      xy_goal_tolerance: 0.08
+      yaw_goal_tolerance: 0.15
       stateful: true
     FollowPath:
       plugin: nav2_rotation_shim_controller::RotationShimController
@@ -141,7 +141,7 @@ controller_server:
       linear_granularity: 0.025
       angular_granularity: 0.025
       transform_tolerance: 0.5
-      xy_goal_tolerance: 0.25
+      xy_goal_tolerance: 0.08
       trans_stopped_velocity: 0.02
       short_circuit_trajectory_evaluation: true
       stateful: true
@@ -191,10 +191,11 @@ local_costmap:
           data_type: LaserScan
           clearing: true
           marking: true
+          inf_is_valid: true
           max_obstacle_height: 2.5
-          raytrace_max_range: 15.0
+          raytrace_max_range: 20.0
           raytrace_min_range: 0.05
-          obstacle_max_range: 14.5
+          obstacle_max_range: 19.5
           obstacle_min_range: 0.05
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
@@ -232,10 +233,11 @@ global_costmap:
           data_type: LaserScan
           clearing: true
           marking: true
+          inf_is_valid: true
           max_obstacle_height: 2.5
-          raytrace_max_range: 15.0
+          raytrace_max_range: 20.0
           raytrace_min_range: 0.05
-          obstacle_max_range: 14.5
+          obstacle_max_range: 19.5
           obstacle_min_range: 0.05
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
